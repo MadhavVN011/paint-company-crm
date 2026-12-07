@@ -1,6 +1,12 @@
 # Requirements
 
-Status: proposed scope based on the implementation guide. Only the AppSheet + Google Sheets approach has been confirmed by the owner.
+Status: personal project using the confirmed AppSheet + Google Sheets approach. Local Phase 1 development is authorized. Use synthetic customer/company details and mock external adapters until actual services are configured.
+
+## Personal prototype scope
+
+Start with one personal Google account as workbook owner and active Admin. That account can create customers/leads, search records, record interactions and schedule follow-ups. Google Workspace, company procurement and contractor budgeting are not prerequisites. Extra users, manager/team rules and production company details are deferred until needed.
+
+The roles below describe the CRM being built. Multi-user access checks are required before sharing; the solo prototype can be exercised with its owner account first. Service availability and paid feature requirements remain separate from project ownership.
 
 ## Phase 1: usable CRM foundation
 
@@ -21,11 +27,11 @@ Proposed lead statuses: New, Assigned, Contacted, Requirement Confirmed, Quotati
 ## Phase 1 acceptance
 
 1. An invited salesperson creates a customer and lead without editing Sheets directly.
-2. A manager assigns that lead to an active salesperson; another salesperson cannot retrieve its protected data after sync.
+2. Before sharing, an approved administrator assigns a lead to an active salesperson; another salesperson cannot retrieve its protected data after sync. Manager-wide assignment can be added after team rules are defined.
 3. The salesperson finds it by search/filter, records an interaction, updates status, and schedules a follow-up.
 4. The follow-up appears on the correct local date; its activity history identifies the actor.
 5. A read-only, inactive, or uninvited account cannot perform unauthorized changes.
-6. Role changes, reassignment, and concurrent edits are exercised using separate accounts; any pilot limitations are documented before sign-off.
+6. Before sharing, role changes, reassignment and concurrent edits are exercised using separate test accounts; record limitations in the project acceptance notes.
 
 ## Later milestones
 
@@ -34,11 +40,11 @@ Proposed lead statuses: New, Assigned, Contacted, Requirement Confirmed, Quotati
 | 2: IndiaMART | Official import, normalization, duplicate protection, failure/replay log | One enquiry produces one lead; replay and concurrent retries do not duplicate it |
 | 3: Quotations | Approved catalogue, exact money calculations, preview, private PDF, revisions and approval | Verified arithmetic; prior issued PDF and line snapshots survive revisions/catalogue edits |
 | 4: WhatsApp | Consent, approved template when required, recipient/version/message preview, explicit authorized send, delivery log | Correct test document sent once; missing consent/authority denied; uncertain provider result reconciled |
-| 5: Operations | Reports, access checks, backup/restore, monitoring, training | End-to-end owner sign-off and successful isolated restore |
+| 5: Operations | Reports, access checks, backup/restore, monitoring, usage notes | End-to-end project checks and successful isolated restore |
 
 ## Quotation and messaging constraints
 
-Tax rate, tax-inclusive/exclusive treatment, HSN codes, rounding, freight treatment, and approval thresholds require company/accountant confirmation. No universal GST rate is assumed.
+Use explicit synthetic tax, HSN, rounding, freight and approval settings for test quotations. Real customer-facing quotations require verified business/accounting settings. No universal GST rate is assumed.
 
 Calculations must use exact scaled values or a reviewed decimal implementation. AppSheet/Sheets formulas may provide draft previews; they are not the authoritative issued total. The quotation service recomputes totals from approved snapshots before PDF generation.
 

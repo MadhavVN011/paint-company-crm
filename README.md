@@ -1,12 +1,14 @@
 # Paint Company CRM
 
-AppSheet + Google Sheets pilot for customer enquiries, sales follow-ups, quotations, and controlled WhatsApp communication.
+A personal AppSheet + Google Sheets project for learning and building a paint-company CRM: enquiries, customer records, follow-ups, quotations, and controlled WhatsApp communication.
 
 ## Current status
 
 Phase 1 local implementation is in progress. The owner selected **AppSheet + Google Sheets** and requested continued development. The [GitHub repository](https://github.com/MadhavVN011/paint-company-crm) contains workbook setup code, integrity validation, AppSheet configuration references, and automated checks.
 
-The initializer can prepare the twelve-tab pilot workbook when the company workbook owner installs and runs it. The AppSheet application still needs configuration in the company's account. No live workbook, AppSheet deployment, IndiaMART connection, or WhatsApp connection has been created or verified. User count, catalogue size, budget, and account access remain open.
+Use a personal Google account to own the workbook, bound script and AppSheet prototype. Google Workspace is optional. The initializer prepares the twelve CRM tabs when run by the workbook owner; AppSheet configuration happens in the same personal account. No live workbook, AppSheet deployment, IndiaMART connection, or WhatsApp connection has been created or verified.
+
+Start with one owner account and synthetic records. Additional testers, business branding and live integrations can be added when needed. AppSheet supports free prototype development/testing; deployed feature and licence requirements are reviewed when deployment becomes relevant. See [Google's prototype guidance](https://support.google.com/appsheet/answer/10104499) and [individual-account support](https://about.appsheet.com/pricing/).
 
 ## Project contents
 
@@ -39,12 +41,12 @@ npm run verify
 
 ## First milestone
 
-The first milestone targets sign-in, customer/manual lead capture, search, follow-ups, activity history and administrator assignment. Managers retain personal scope until team boundaries are confirmed. This workflow still requires live AppSheet configuration and separate-account acceptance checks.
+The personal milestone is a single owner signing in, creating a customer and manual lead, searching records, scheduling follow-ups and recording activity. Use an active Admin row and AppSheet's built-in Admin role for that owner. Role separation and team assignment checks become necessary before sharing with other users. This workflow still requires configuration in AppSheet.
 
 IndiaMART ingestion, product pricing, quotation PDFs, and WhatsApp are later milestones. Integration access must be verified before implementing provider adapters. Customer messages require an explicit authorized action.
 
-## Next owner input
+## Next setup step
 
-Confirm the number of users, approximate product count, monthly software budget, and whether IndiaMART API access and a WhatsApp Business Platform account/number are available. Review the proposed milestone and estimates in [the implementation plan](docs/implementation-plan.md).
+Follow [workbook setup](docs/workbook-setup.md) with the personal Google account that will own the prototype. User counts, catalogue scale and service spending can be decided when those choices affect the build; a company account or procurement budget is not a prerequisite for local development.
 
 Do not put API tokens, customer exports, or service-account credentials in this repository or chat. The AppSheet configuration reference is a manual setup aid, not an importable app definition.

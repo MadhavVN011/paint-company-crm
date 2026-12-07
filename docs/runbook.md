@@ -4,13 +4,13 @@ Status: local foundation tooling implemented; live operations pending. No live G
 
 ## Before configuration
 
-- Record scope approval and outstanding business decisions in [decisions.md](decisions.md).
-- Confirm a company-controlled Google account, app owner, backup administrator, and AppSheet entitlement.
+- Record project decisions in [decisions.md](decisions.md); local implementation is already authorized.
+- Use a personal Google account as workbook/app owner and develop in AppSheet prototype/testing mode. Google Workspace is optional.
 - Establish a restricted pilot workbook/folder with synthetic records.
 - Review [the data contract](data-model.md) and [AppSheet setup plan](appsheet-setup.md).
-- Configure least-privilege access and test independent roles before importing customer data.
+- Start with the owner's Admin account and synthetic records. Check independent roles before sharing with test users.
 
-Run `npm run verify` with Node.js 22 or later to check the local assets and tests. No npm dependencies are required. Follow [workbook setup](workbook-setup.md) for installation under the approved company account. There is no deployed script, AppSheet app URL or workbook URL to report yet.
+Run `npm run verify` with Node.js 22 or later to check the local assets and tests. No npm dependencies are required. Follow [workbook setup](workbook-setup.md) for installation under the personal account. There is no deployed script, AppSheet app URL or workbook URL to report yet.
 
 ## Workbook integrity checks
 
@@ -22,7 +22,7 @@ On `header_mismatch`, compare the affected tab with the canonical schema. Do not
 
 | Integration | Required evidence before implementation | Current state |
 | --- | --- | --- |
-| Google | Controlled account, correct entitlements, workbook/folder permissions, actual Apps Script quotas | Pending |
+| Google | Personal account, workbook ownership/permissions, prototype availability, actual Apps Script quotas | Personal ownership selected; live setup pending |
 | IndiaMART | Account eligibility, official Push/Pull docs, auth requirements, permitted mapping, external enquiry ID, rate/time-window limits, test process | Pending |
 | Quotation PDFs | Approved company details/template, tax and rounding rules, private storage/access behavior | Pending |
 | WhatsApp | Business account/number, selected official provider, consent evidence, approved templates, document delivery method, webhook verification, idempotency/reconciliation capabilities | Pending |

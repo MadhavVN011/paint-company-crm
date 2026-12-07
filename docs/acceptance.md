@@ -1,6 +1,10 @@
 # Foundation acceptance status
 
-Updated: 7 December 2026. Local implementation is testable; Phase 1 is not yet accepted as a live CRM.
+Updated: 7 December 2026. Local implementation is testable; live configuration of the personal AppSheet prototype is pending.
+
+## Personal prototype check
+
+Use the personal owner account to initialize a private workbook, configure AppSheet, create a synthetic customer and manual lead, find it through search, record an interaction and check today's/overdue follow-ups in the chosen time zone. This single-account check is the first live milestone. The role matrix below becomes necessary before sharing with additional test users.
 
 ## Local automated evidence
 
@@ -23,7 +27,7 @@ These checks execute local service adapters. They do not prove Google/AppSheet r
 
 | Check | Expected outcome | Status |
 | --- | --- | --- |
-| Owner runs setup and reruns it with synthetic records | Correct tabs, preserved data, no duplicate managed protections | Pending company Google environment |
+| Owner runs setup and reruns it with synthetic records | Correct tabs, preserved data, no duplicate managed protections | Pending personal Google setup |
 | Non-owner tries setup; group/domain sharing reviewed | Setup denied; intended source permissions verified independently | Pending |
 | Uninvited and inactive accounts | CRM access denied after sharing/active-state changes and sync | Pending |
 | Salesperson A creates customer/lead and records an interaction | Valid references, stable keys, current actor, searchable chronological timeline | Pending |
@@ -32,8 +36,8 @@ These checks execute local service adapters. They do not prove Google/AppSheet r
 | Read-only user attempts adds, edits and deletes | Denied by table write modes; reporting visibility remains closed until approved | Pending |
 | User edits own business role or app membership | Users writes denied; built-in role controlled separately by administrator | Pending |
 | Direct links and shared-customer child records | No exposure of another user's restricted lead/activity data | Pending |
-| Two devices edit/reassign the same lead | Conflict behavior documented and acceptable to owner | Pending |
-| Today/overdue follow-ups across midnight | Correct confirmed company local date on each device | Pending |
+| Two devices edit/reassign the same lead | Conflict behavior documented in project notes | Pending before multi-user testing |
+| Today/overdue follow-ups across midnight | Correct selected local date on each device | Pending |
 | Account revocation and offline/local cache review | New access blocked, cache exposure understood, owned leads reassigned | Pending |
 
-No deployed app URL or workbook ID has been supplied. Full Phase 1 acceptance requires this matrix and owner sign-off. Later phases retain the separate integration, calculation, revision, sending and restore acceptance criteria from [requirements](requirements.md).
+No deployed app URL or workbook ID has been supplied. Complete the personal prototype check first, then the applicable role checks before sharing. Formal company sign-off is not part of this personal project. Later phases retain the separate integration, calculation, revision, sending and restore checks from [requirements](requirements.md).

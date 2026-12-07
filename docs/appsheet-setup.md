@@ -4,10 +4,10 @@ Status: local Phase 1 implementation is in progress; no app has been configured.
 
 ## Workbook preparation
 
-1. Use a company-controlled Google account and confirm its AppSheet Core entitlement.
+1. Use the personal Google account that owns the workbook and start in AppSheet prototype/testing mode. Google Workspace is optional; review deployment feature/licence requirements only when needed. See [personal-account setup](workbook-setup.md).
 2. Prepare a restricted pilot workbook using [the tested initializer](workbook-setup.md). Alternatively, import the [header-only CSVs](../templates/sheets/) into separate tabs with matching names. The initializer applies text formatting and rejects schema conflicts; CSV import alone does not apply those controls.
 3. Initially connect only Users, Customers, Leads and Activities. Keep later-phase tabs out of the live application until implemented.
-4. Add approved test users administratively. Do not grant sales users direct workbook access. Use synthetic records for acceptance testing.
+4. Add the owner's active Admin row first. Additional test accounts are optional until sharing is tested. Keep any sales test users out of direct workbook access and use synthetic customer records.
 5. Connect an AppSheet app to the workbook and apply the column, table, view and action settings in the configuration reference. Require Google sign-in and explicit sharing; configure both security filters and table write modes. Explicitly review every inferred column type and reference.
 
 Users is read-only in the sales app, including for administrators. The workbook owner provisions/deactivates user rows through the restricted workbook. Set built-in AppSheet Admin membership separately from the business role stored in Users; both are needed for administrative CRM scope.

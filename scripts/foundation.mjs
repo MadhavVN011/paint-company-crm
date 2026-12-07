@@ -52,12 +52,17 @@ export function foundationConfiguration(schema) {
   }));
   return {
     format: 'manual-configuration-reference',
+    projectContext: 'personal-project',
+    accountOwnership: 'personal-google-account',
+    googleWorkspaceRequired: false,
+    developmentMode: 'Prototype',
     requireSignIn: true,
     authenticationProvider: 'Google',
     allowAllSignedInUsers: false,
     offlineWrites: false,
     deploymentStatus: 'not-configured',
     notes: [
+      'Start with the personal owner account, an active Admin row and the matching built-in AppSheet Admin role. Extra test users are optional until sharing is exercised.',
       'Set the built-in AppSheet Admin role only for approved administrators; an Admin value in Users alone does not grant administrative scope.',
       'Users administration remains in the restricted source workbook. The Users table is READ_ONLY for all app users.',
       'Managers have personal scope until reporting/team boundaries are confirmed. Only an approved administrator assigns across users.',
@@ -103,7 +108,7 @@ export function expressionGuide(configuration) {
   for (const table of configuration.tables) {
     lines.push(`## ${table.name}`, '', 'Security filter:', '', '```text', table.securityFilter, '```', '', 'Are updates allowed?:', '', '```text', table.updatesAllowed, '```', '');
   }
-  lines.push('## Follow-up slices', '', 'Slices organize rows already permitted by security filters. They do not grant or restrict secure access. TODAY() follows the runtime local date; verify all test devices use the confirmed company time zone.', '');
+  lines.push('## Follow-up slices', '', 'Slices organize rows already permitted by security filters. They do not grant or restrict secure access. TODAY() follows the runtime local date; verify test devices use the selected project time zone.', '');
   for (const slice of configuration.slices) lines.push(`### ${slice.name}`, '', '```text', slice.rowFilter, '```', '');
   lines.push('## Column settings and actions', '', 'The JSON reference includes column types, keys, references, initial values, enum lists, views and the Record Interaction action. Apply column rules after reviewing inferred AppSheet types. Security filters, write modes, reference validation and separate-account tests are all required.', '',
     'The sales app must never be treated as the final authority for role changes, catalogue price changes, quotation finalization or messaging. Those operations stay disabled until their trusted authorization path is implemented.', '',

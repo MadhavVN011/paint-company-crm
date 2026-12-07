@@ -6,6 +6,7 @@ Copy these settings into the AppSheet editor after connecting the workbook. The 
 
 Require Google sign-in and allowlist sharing. Keep offline writes disabled. Assign the built-in Admin role only to approved administrators, and add a matching active Admin row to Users.
 
+- Start with the personal owner account, an active Admin row and the matching built-in AppSheet Admin role. Extra test users are optional until sharing is exercised.
 - Set the built-in AppSheet Admin role only for approved administrators; an Admin value in Users alone does not grant administrative scope.
 - Users administration remains in the restricted source workbook. The Users table is READ_ONLY for all app users.
 - Managers have personal scope until reporting/team boundaries are confirmed. Only an approved administrator assigns across users.
@@ -73,7 +74,7 @@ IF(AND(AND(AND(ISNOTBLANK(USEREMAIL()), LOOKUP(USEREMAIL(), "Users", "email", "a
 
 ## Follow-up slices
 
-Slices organize rows already permitted by security filters. They do not grant or restrict secure access. TODAY() follows the runtime local date; verify all test devices use the confirmed company time zone.
+Slices organize rows already permitted by security filters. They do not grant or restrict secure access. TODAY() follows the runtime local date; verify test devices use the selected project time zone.
 
 ### My Leads
 

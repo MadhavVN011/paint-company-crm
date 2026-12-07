@@ -1,57 +1,43 @@
-# Implementation plan and estimate
+# Personal project implementation plan
 
-Status: local Phase 1 work authorized by the owner's instruction to continue. AppSheet + Google Sheets has been selected. User/product counts, budget, licences, and integration availability are unknown. No services have been purchased; the estimates below remain unconfirmed.
+AppSheet + Google Sheets is the selected approach. Local Phase 1 development is authorized. The personal Google account will own the prototype; Google Workspace is optional. Start with the owner account and synthetic records, then add sharing or live services when needed.
 
-## Minimal release and phased work
+## Milestones
 
-Estimates below are planning allowances for one experienced implementer, including configuration, verification, and handover. They are not fixed-price quotes or guaranteed delivery dates. Account approvals and owner review add elapsed time.
-
-| Phase | Goal and assets to change | Estimated effort | Acceptance / dependency |
-| --- | --- | --- | --- |
-| 0 | Requirements, architecture, decisions, schema templates and access checklist in this repository | 4–8 hours | Owner approves first milestone, scale, budget and plan |
-| 1 | Configure AppSheet users, customer/lead forms, assignment, follow-ups, activity history and security filters | 16–24 hours | Salesperson completes the manual lead workflow; separate-account permission checks pass |
-| 2 | Apps Script official IndiaMART adapter, mapping, deduplication, integration log and replay tests | 12–20 hours | Repeated/concurrent test event creates exactly one lead; API access/documentation required |
-| 3 | Product administration, exact calculations, quotation preview/approval, Docs template, private PDFs and versioning tests | 20–32 hours | Accountant/owner verifies examples; revisions preserve prior documents |
-| 4 | Official WhatsApp adapter, authenticated confirmation, consent/templates, delivery log and reconciliation tests | 16–24 hours | Authorized send to a designated test recipient; required account/template approval available |
-| 5 | Reports, backup/restore, access regression checks, monitoring and training | 12–20 hours | Isolated restore and end-to-end owner acceptance |
-
-Estimated total: **80–128 hours**. At an illustrative, unconfirmed implementation rate of ₹1,000/hour, the allowance would be **₹80,000–₹128,000**, before software costs and taxes. This rate is a budgeting example, not an agreed charge. Integration complications can change the estimate; re-estimate after official API and account review.
-
-Phase 1 alone is **16–24 hours** (₹16,000–₹24,000 at that same illustrative rate). The initial configuration connects only manual lead management; later phases have their own approval and acceptance points.
-
-## Recurring software costs
-
-Vendor prices checked on 7 December 2026. Preserve the vendor's published currency; no exchange rate is assumed.
-
-| Item | Budget basis | Notes |
+| Phase | Work | Completion check |
 | --- | --- | --- |
-| AppSheet Core | **US$10 per user/month** list price; `users × US$10` | Security filters require Core or above. Existing eligible Workspace plans may already include Core; verify entitlement before purchase. [Official pricing](https://about.appsheet.com/pricing/), [security-filter availability](https://support.google.com/appsheet/answer/10104488) |
-| Google Workspace / Drive | Existing entitlement or vendor quote | Storage, account ownership and current plan unknown; do not assume a new paid licence is necessary |
-| Apps Script processing | Within actual account quotas or revise architecture | No paid automation subscription proposed initially; verify workload/quotas during integration review |
-| IndiaMART | Account-specific quote / existing entitlement | Seller plan and official API access unconfirmed |
-| WhatsApp / BSP | Provider quote and usage estimate | Depends on selected provider, approved templates and expected traffic; no rate invented |
-| Backups and maintenance | Storage/retention quote plus agreed support effort | Excluded from the licence-only example |
+| 0: Foundation design | Requirements, schema and workflow | Local documents and schema are available; record the personal-project context |
+| 1: Personal CRM prototype | Workbook setup, customer/lead forms, search, follow-ups, activities | Owner completes the manual workflow in AppSheet; local tools are implemented, live setup remains pending |
+| 1 extension: Sharing | Invited test accounts, role boundaries and assignment | Separate-account read/write checks pass before sharing is enabled |
+| 2: IndiaMART | Official adapter, normalization, duplicate protection, failure log and replay | Synthetic adapter tests first; official account/docs required for a live connection |
+| 3: Quotations | Catalogue, exact calculations, preview, private PDF and revision history | Synthetic quotation examples match independent calculations; prior versions remain unchanged |
+| 4: WhatsApp | Official adapter, explicit confirmation, consent/templates, status tracking | Mock-provider tests first; real sending requires account access and explicit authorization |
+| 5: Project operations | Reports, backup/restore and usage notes | End-to-end checks and an isolated restore succeed |
 
-**Illustration only:** five users would have an AppSheet Core list-price subtotal of **US$50/month**, before taxes, currency conversion, other services and any Workspace entitlement. This is not the complete operating cost and does not assume five users are confirmed.
+Track progress through these milestones and [acceptance notes](acceptance.md). Company procurement, hired-team estimates and formal company sign-off are outside the personal development workflow.
 
-## Proposed Phase 1 implementation boundary
+## Development costs and optional services
 
-- Start with a new company-controlled pilot workbook and restricted Drive folder.
-- Configure Users, Customers, Leads and Activities using the supplied schema contract.
-- Require sign-in and allowlisted accounts; configure table security filters and permitted writes.
-- Provide Customers, My Leads, Team Leads (authorized managers), Follow-ups Today, Overdue and Activity History views.
-- Use synthetic records and separate admin/manager/sales test accounts.
-- Record test evidence and limitations before enabling real customer records.
+Local builds and tests require Node.js with no package dependencies or paid service calls. AppSheet provides no-cost prototype development/testing; its pricing page describes up to ten test users, including the creator. Personal Google accounts are supported without purchasing Google Workspace. [Official pricing and individual-account support](https://about.appsheet.com/pricing/).
 
-Assumptions awaiting confirmation: one team, online-first use, IST display, no custom language requirements, Core entitlement available, and no requirement for inventory/accounting. Resolve any assumption that changes access, cost or workflow before configuring that area.
+AppSheet's separate **Personal use only?** setting has its own eligibility rules and a maximum of three users. Choose it only if the intended usage qualifies; the project description does not select that licence setting automatically. Some automation/premium features have additional requirements. [Official free-use guidance](https://support.google.com/appsheet/answer/10104499).
 
-## Owner confirmation needed
+| Service | Personal project approach |
+| --- | --- |
+| AppSheet | Build in prototype/testing mode first. Check feature/licence availability when deploying or sharing; Core's published paid-plan reference is US$10/user/month, not a required purchase now. [Official pricing](https://about.appsheet.com/pricing/) |
+| Google Sheets / Drive | Use the personal account's existing storage and permissions; review capacity when necessary |
+| Apps Script | Use the personal account's actual quotas; review them when implementing processing jobs |
+| IndiaMART | Develop with synthetic fixtures/mock adapters until official access is available |
+| WhatsApp / provider | Use mock sending until a real account/provider and spending choice are supplied |
 
-1. Number of CRM users and their roles.
-2. Approximate number of products.
-3. Monthly software budget and one-time implementation allowance.
-4. Google Workspace/account ownership and existing AppSheet entitlement.
-5. IndiaMART API availability and WhatsApp Business Platform account/number status; answer yes/no/unknown without sending credentials.
-6. Approval of the Phase 1 milestone above.
+Service information checked on 7 December 2026. No subscription or development charge is assumed, and no paid services have been enabled.
 
-The owner's subsequent instruction to continue authorizes local Phase 1 development. This does not approve every assumption or illustrative cost. Live configuration, separate-account access checks, and owner acceptance remain outstanding; see [acceptance status](acceptance.md).
+## Next practical setup
+
+1. Use the personal account to create a private workbook in My Drive.
+2. Follow [workbook setup](workbook-setup.md), then add an active Admin row for that account.
+3. Configure the AppSheet prototype from the generated references, with sign-in required.
+4. Exercise customer creation, manual lead capture, search, follow-ups and activity history with synthetic records.
+5. Run role checks only when adding other users, and record live results in [acceptance](acceptance.md).
+
+Product count, extra users and an optional service spending limit can be supplied when they affect a feature. Real business branding/tax details are needed for real quotations; synthetic examples are sufficient during personal development. Deployment and real customer messaging remain separate authorized actions.

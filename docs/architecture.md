@@ -9,17 +9,17 @@ Status: AppSheet + Google Sheets confirmed; local Phase 1 development authorized
 | AppSheet | Signed-in CRM forms, lists, role-scoped data, follow-ups, explicit actions | Local configuration reference and copyable expressions; not deployed |
 | Google Sheets | Separate related tabs with stable keys | Schema-driven initializer and CSV templates; no live workbook |
 | Apps Script | Owner-only workbook bootstrap and read-only integrity checks; later import and quotations | Bootstrap/validation implemented and tested with local adapters; provider processing not implemented |
-| Google Docs + restricted Drive | Later branded template and versioned private PDFs | Pending company sample/access |
+| Google Docs + restricted Drive | Later branded template and versioned private PDFs | Use synthetic branding first; live details/access pending |
 | IndiaMART official interface | Lead ingestion after account/documentation verification | Unverified |
 | WhatsApp Business Platform/BSP | Explicit authorized document delivery after provider verification | Unverified |
 
-The source workbook belongs to a company-controlled account and is shared only with necessary administrators and integration identities. Salespeople use AppSheet, not direct workbook access. Confirm the AppSheet access mode and its licence requirements during configuration.
+The personal Google account owns the workbook, bound script and AppSheet prototype. Google Workspace is optional. Start with the owner alone and synthetic records. If test users are added, invite them to AppSheet without granting direct workbook/script access. Review source access mode and licensing when configuring sharing or deployment. [AppSheet individual-account and prototype support](https://about.appsheet.com/pricing/).
 
 ## Workflow
 
 ```mermaid
 flowchart TD
-    Manual[Signed-in employee: manual enquiry] --> CRM[AppSheet CRM]
+    Manual[Signed-in owner or invited tester: manual enquiry] --> CRM[AppSheet CRM]
     CRM --> Data[(Google Sheets)]
     Official[Official IndiaMART API: Phase 2] --> Import[Validate, deduplicate, record outcome]
     Import --> Data
@@ -27,7 +27,7 @@ flowchart TD
     Quote --> Preview[Recalculate and preview]
     Preview --> Approval[Required approval and finalization]
     Approval --> PDF[Versioned PDF in restricted Drive]
-    PDF --> Confirm[Authorized employee confirms recipient, version, message: Phase 4]
+    PDF --> Confirm[Authorized user confirms recipient, version, message: Phase 4]
     Confirm --> Sender[Trusted sender validates authority and consent]
     Sender --> WA[Official WhatsApp provider]
     WA --> Events[Delivery and reconciliation records]

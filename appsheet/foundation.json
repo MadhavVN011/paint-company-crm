@@ -1,11 +1,16 @@
 {
   "format": "manual-configuration-reference",
+  "projectContext": "personal-project",
+  "accountOwnership": "personal-google-account",
+  "googleWorkspaceRequired": false,
+  "developmentMode": "Prototype",
   "requireSignIn": true,
   "authenticationProvider": "Google",
   "allowAllSignedInUsers": false,
   "offlineWrites": false,
   "deploymentStatus": "not-configured",
   "notes": [
+    "Start with the personal owner account, an active Admin row and the matching built-in AppSheet Admin role. Extra test users are optional until sharing is exercised.",
     "Set the built-in AppSheet Admin role only for approved administrators; an Admin value in Users alone does not grant administrative scope.",
     "Users administration remains in the restricted source workbook. The Users table is READ_ONLY for all app users.",
     "Managers have personal scope until reporting/team boundaries are confirmed. Only an approved administrator assigns across users.",

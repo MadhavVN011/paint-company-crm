@@ -1,0 +1,1 @@
+item_id,quotation_id,product_id,sku_snapshot,description_snapshot,pack_size_snapshot,unit_snapshot,quantity_scaled,quantity_scale,unit_price_paise,price_tax_basis_snapshot,discount_basis_points,tax_rate_basis_points,hsn_snapshot,taxable_value_paise,tax_paise,line_total_paise,sort_order

@@ -1,0 +1,1 @@
+message_id,customer_id,quotation_id,consent_id,channel,recipient_phone,template_identifier,customer_message,requested_by_user_id,confirmed_at,idempotency_key,provider_message_id,status,attempt_count,last_error_code,last_error_summary,requested_at,sent_at,delivered_at,updated_at

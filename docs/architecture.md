@@ -1,14 +1,14 @@
 # Pilot architecture
 
-Status: AppSheet + Google Sheets confirmed; detailed component choices and first milestone await approval.
+Status: AppSheet + Google Sheets confirmed; local Phase 1 development authorized. Live account configuration and acceptance are pending.
 
 ## Components
 
 | Component | Proposed responsibility | Implementation status |
 | --- | --- | --- |
-| AppSheet | Signed-in CRM forms, lists, role-scoped data, follow-ups, explicit actions | Configuration plan only |
-| Google Sheets | Separate related tabs with stable keys | Header-only local templates |
-| Apps Script | Later validated lead import, exact quotation calculations, controlled PDF generation | Proposed; no deployed script |
+| AppSheet | Signed-in CRM forms, lists, role-scoped data, follow-ups, explicit actions | Local configuration reference and copyable expressions; not deployed |
+| Google Sheets | Separate related tabs with stable keys | Schema-driven initializer and CSV templates; no live workbook |
+| Apps Script | Owner-only workbook bootstrap and read-only integrity checks; later import and quotations | Bootstrap/validation implemented and tested with local adapters; provider processing not implemented |
 | Google Docs + restricted Drive | Later branded template and versioned private PDFs | Pending company sample/access |
 | IndiaMART official interface | Lead ingestion after account/documentation verification | Unverified |
 | WhatsApp Business Platform/BSP | Explicit authorized document delivery after provider verification | Unverified |

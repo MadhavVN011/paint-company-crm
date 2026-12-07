@@ -1,14 +1,18 @@
 # AppSheet configuration plan
 
-Status: preparation instructions, not a configured app. Follow this plan after approval of Phase 1. The files here cannot be imported as a complete AppSheet application definition.
+Status: local Phase 1 implementation is in progress; no app has been configured. The [configuration reference](../appsheet/foundation.json) contains column settings, views and actions; [copyable expressions](appsheet-expressions.md) cover security filters, write modes and follow-up slices. These files are not an importable AppSheet application definition.
 
 ## Workbook preparation
 
 1. Use a company-controlled Google account and confirm its AppSheet Core entitlement.
-2. Create a restricted pilot workbook. Import the relevant [header-only CSVs](../templates/sheets/) into separate tabs, using the filename stems as tab names. Preserve phone, ID and code columns as Text.
+2. Prepare a restricted pilot workbook using [the tested initializer](workbook-setup.md). Alternatively, import the [header-only CSVs](../templates/sheets/) into separate tabs with matching names. The initializer applies text formatting and rejects schema conflicts; CSV import alone does not apply those controls.
 3. Initially connect only Users, Customers, Leads and Activities. Keep later-phase tabs out of the live application until implemented.
 4. Add approved test users administratively. Do not grant sales users direct workbook access. Use synthetic records for acceptance testing.
-5. Connect an AppSheet app to the workbook and explicitly review every inferred column type and reference.
+5. Connect an AppSheet app to the workbook and apply the column, table, view and action settings in the configuration reference. Require Google sign-in and explicit sharing; configure both security filters and table write modes. Explicitly review every inferred column type and reference.
+
+Users is read-only in the sales app, including for administrators. The workbook owner provisions/deactivates user rows through the restricted workbook. Set built-in AppSheet Admin membership separately from the business role stored in Users; both are needed for administrative CRM scope.
+
+Managers initially have personal scope; team-wide visibility and manager assignment are pending confirmed team rules. Read-only/Accounts reporting scope is also pending. Customer creators retain access to contact details they created, while reassigned leads and their activities follow the new assignee.
 
 ## Phase 1 column configuration
 
@@ -16,12 +20,12 @@ Status: preparation instructions, not a configured app. Follow this plan after a
 | --- | --- |
 | Each `*_id` primary key | Text, Key, Initial value `UNIQUEID("UUID")`, not editable, never reset on edit |
 | Users.email | Email, required, unique, normalized; changes restricted to administrator |
-| Users.role | Enum: Admin, Sales Manager, Salesperson, Read-only; admin-controlled |
+| Users.role | Enum: Admin, Sales Manager, Salesperson, Read-only; controlled by workbook owner, read-only in the app |
 | Users.active | Yes/No; admin-controlled |
 | Customers.customer_name | Text, required, Label |
 | Customers.phone_raw / phone_normalized | Text; retain original; validated normalized value used for messaging later |
 | Leads.customer_id | Ref → Customers, required |
-| Leads.assigned_user_id | Ref → Users; active user validation; assignment restricted to authorized roles |
+| Leads.assigned_user_id | Ref → Users; eligible active user validation; initial assignee is the current user; cross-user assignment starts with approved administrators |
 | Leads.status | Enum from requirements; Initial value `New` |
 | Leads.priority | Proposed Enum: Low, Normal, High; confirm before setup |
 | Leads.requirement | LongText; missing product details must not prevent a lead from being saved |
@@ -37,13 +41,13 @@ The authoritative authorization mechanism must be tested. `Editable_If`, `Show_I
 | View / action | Intended behavior |
 | --- | --- |
 | My Leads | Permitted assigned leads; search and filter by status/priority |
-| Team Leads | Authorized manager/admin scope; approve team boundary before broad visibility |
+| All Leads | Approved administrator scope; managers retain personal scope until team boundaries are confirmed |
 | Customers | Only customers accessible through the user's permitted records or explicit ownership rules |
 | Today's Follow-ups | Open leads due today in company time zone |
 | Overdue Follow-ups | Open leads with a past follow-up time |
 | Lead Detail | Customer, requirement, owner, status, next follow-up, chronological activities |
 | Add Customer / Lead | Required field and reference validation; stable initial keys |
-| Assign Lead | Active assignee; manager/admin only; log change and refresh related access |
+| Assign Lead | Eligible active assignee; approved administrator initially; related access must refresh and trusted change auditing remains a live acceptance item |
 | Record Interaction | Link activity, identify actor, optionally schedule next follow-up |
 
 No action in Phase 1 calls IndiaMART or WhatsApp, generates a customer-facing PDF, or makes a purchase.

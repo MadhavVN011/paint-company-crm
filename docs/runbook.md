@@ -1,6 +1,6 @@
 # Pilot runbook
 
-Status: pre-implementation checklist. No live Google, IndiaMART or WhatsApp resource has been configured or verified.
+Status: local foundation tooling implemented; live operations pending. No live Google, IndiaMART or WhatsApp resource has been configured or verified.
 
 ## Before configuration
 
@@ -10,7 +10,13 @@ Status: pre-implementation checklist. No live Google, IndiaMART or WhatsApp reso
 - Review [the data contract](data-model.md) and [AppSheet setup plan](appsheet-setup.md).
 - Configure least-privilege access and test independent roles before importing customer data.
 
-Local preparation files require no dependency installation. There is no running web server, deployed script, AppSheet app URL or workbook URL to report yet.
+Run `npm run verify` with Node.js 22 or later to check the local assets and tests. No npm dependencies are required. Follow [workbook setup](workbook-setup.md) for installation under the approved company account. There is no deployed script, AppSheet app URL or workbook URL to report yet.
+
+## Workbook integrity checks
+
+The workbook owner can run `previewPilotSetup()` to review the setup plan without writes, `initializePilotWorkbook()` to apply a valid schema, and `inspectPilotWorkbook()` for a read-only integrity report. Reports include row/column coordinates and error codes, not customer values. A healthy report does not certify production permissions or later-phase business invariants.
+
+On `header_mismatch`, compare the affected tab with the canonical schema. Do not rerun after renaming/deleting columns until an explicit migration is reviewed. On duplicate keys or external IDs, reconcile records administratively rather than silently removing them. If setup fails partway through a Google API call, correct the access/quota issue and rerun; setup preserves matching rows but is not transactional. Back up existing data before an approved migration.
 
 ## Integration access checklist
 

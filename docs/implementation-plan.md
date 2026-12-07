@@ -1,6 +1,6 @@
 # Implementation plan and estimate
 
-Status: proposed for owner review. AppSheet + Google Sheets has been selected. User/product counts, budget, licences, and integration availability are unknown. No services have been purchased.
+Status: local Phase 1 work authorized by the owner's instruction to continue. AppSheet + Google Sheets has been selected. User/product counts, budget, licences, and integration availability are unknown. No services have been purchased; the estimates below remain unconfirmed.
 
 ## Minimal release and phased work
 
@@ -54,4 +54,4 @@ Assumptions awaiting confirmation: one team, online-first use, IST display, no c
 5. IndiaMART API availability and WhatsApp Business Platform account/number status; answer yes/no/unknown without sending credentials.
 6. Approval of the Phase 1 milestone above.
 
-The guide explicitly requires owner approval before Phase 1. That approval is still pending; selecting AppSheet confirmed the approach, not every assumption or budget in this document.
+The owner's subsequent instruction to continue authorizes local Phase 1 development. This does not approve every assumption or illustrative cost. Live configuration, separate-account access checks, and owner acceptance remain outstanding; see [acceptance status](acceptance.md).

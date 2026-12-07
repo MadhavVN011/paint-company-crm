@@ -1,6 +1,6 @@
 # Data model and sheet templates
 
-Status: proposed, import-ready headers; no workbook has been created. Each CSV in [templates/sheets](../templates/sheets/) corresponds to a tab with the same filename stem. Templates contain no sample customer records.
+Status: schema contract and workbook initializer implemented locally; no live workbook has been created. [schema/workbook.json](../schema/workbook.json) is the source of truth. `npm run build` generates the CSV headers and script schema; `npm run check` detects drift. Each CSV in [templates/sheets](../templates/sheets/) corresponds to a tab with the same filename stem. Templates contain no sample customer records.
 
 ## Conventions
 
@@ -60,4 +60,4 @@ erDiagram
 9. Integration event keys and message idempotency keys are unique within their service. Recovery handles partial writes and uncertain provider responses.
 10. Consent evidence and sensitive delivery details are restricted; ordinary users cannot fabricate audit entries or provider outcomes.
 
-Sheets does not enforce these constraints automatically. CSV headers define the data contract, not validation, access control, or a running application.
+Sheets does not enforce these constraints automatically. The [workbook inspector](../apps-script/Validation.gs) checks types, required core fields, keys, references, sign-in email uniqueness, repeated source/external IDs, open-lead assignee eligibility, and lead/customer consistency. It reports problems without modifying records or merging customers. It is a diagnostic tool, not a transaction or authorization layer. Later-phase quotation/sending invariants still need their own service implementation and tests.

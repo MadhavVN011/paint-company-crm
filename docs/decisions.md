@@ -8,6 +8,8 @@ Updated: 7 December 2026. An unanswered question is not an approved default.
 | --- | --- | --- |
 | D-001 | AppSheet + Google Sheets pilot | Owner selected this approach in chat on 7 December 2026 |
 | D-002 | Work incrementally from the supplied guide | Owner requested implementation from that guide |
+| D-003 | Continue local Phase 1 implementation from the reviewed pilot plan | Owner instructed continued work after reviewing the preparation assets on 7 December 2026 |
+| D-004 | Commit and push to MadhavVN011/paint-company-crm using MadhavVN011 | Owner's repository and account instructions |
 
 ## Requirements supplied by the guide
 
@@ -19,7 +21,7 @@ These are implementation constraints. They do not confirm company-specific setti
 
 | ID | Proposal | Why it needs confirmation |
 | --- | --- | --- |
-| P-001 | First milestone: Users, Customers, Leads, Activities, and access controls | Establishes the Phase 1 acceptance boundary |
+| P-001 | First milestone: Users, Customers, Leads, Activities, and access controls | Local implementation authorized; live account configuration and acceptance still pending |
 | P-002 | AppSheet Core, or an existing eligible Workspace entitlement | Security filters are required; confirm actual licence entitlement |
 | P-003 | Apps Script for later import and quotation processing | Check quotas and integration requirements before committing |
 | P-004 | Display in Asia/Kolkata; integration timestamps stored as UTC ISO 8601 | Company's time zone is not yet confirmed |
@@ -47,7 +49,9 @@ These are implementation constraints. They do not confirm company-specific setti
 ## Approval record
 
 - Architecture family: **confirmed** (AppSheet + Google Sheets).
-- Detailed implementation plan and Phase 1 scope: **pending owner approval**.
+- Local Phase 1 development: **authorized by the instruction to continue work**. This does not confirm the illustrative budget, company settings, account availability, or live acceptance.
+- Workbook bootstrap implementation: owner-only setup; shared-drive setup is unsupported until a separate administrator authorization path is agreed.
+- Initial access model: approved administrators can assign across users; managers have personal scope pending team definitions. Customer creators retain contact-record access after reassignment, while the reassigned lead and its activities leave their scope.
 - Live integrations: **not configured or verified**.
 - Deployment, paid services, and customer messaging: **not authorized**.
 
